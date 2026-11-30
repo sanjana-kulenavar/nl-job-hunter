@@ -1,0 +1,13 @@
+[Unit]
+Description=Run nl-job-hunter every morning
+Documentation=file:///opt/nl-job-hunter/README.md
+
+[Timer]
+# 07:30 Netherlands time. Requires systemd with timezone support.
+OnCalendar=*-*-* 07:30:00 Europe/Amsterdam
+Persistent=true
+RandomizedDelaySec=15m
+AccuracySec=1m
+
+[Install]
+WantedBy=timers.target

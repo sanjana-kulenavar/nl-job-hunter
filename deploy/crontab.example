@@ -1,0 +1,4 @@
+# Example crontab entry. Edit the path and install with: crontab -e
+# Cron uses the host timezone where CRON_TZ is supported.
+CRON_TZ=Europe/Amsterdam
+30 7 * * * cd /opt/nl-job-hunter && .venv/bin/jobhunter run >> data/cron.log 2>&1

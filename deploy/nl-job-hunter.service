@@ -1,0 +1,21 @@
+[Unit]
+Description=nl-job-hunter daily job shortlist
+Documentation=file:///opt/nl-job-hunter/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jobhunter
+Group=jobhunter
+WorkingDirectory=/opt/nl-job-hunter
+Environment=NL_JOB_HUNTER_HOME=/opt/nl-job-hunter
+ExecStart=/opt/nl-job-hunter/.venv/bin/jobhunter run
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=3600
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

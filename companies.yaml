@@ -1,0 +1,665 @@
+# Employer career feeds. Add a company by copying a block.
+#
+# Supported `ats` values: greenhouse, lever, ashby, workable, smartrecruiters,
+# recruitee, personio, workday, auto. `auto` tries to discover the ATS from the
+# public careers_url. Workday entries need tenant + site (+ wd, usually wd3).
+# Entries with unsupported career portals are still listed here because they are
+# useful targets and can be enabled later after adding a small adapter.
+
+version: 1
+companies:
+  # --- Direct public ATS feeds --------------------------------------------
+  - name: Elastic
+    country: NL
+    ats: greenhouse
+    token: elastic
+    careers_url: https://jobs.elastic.co/
+  - name: Databricks
+    country: US
+    ats: greenhouse
+    token: databricks
+    careers_url: https://www.databricks.com/company/careers
+  - name: Adyen
+    country: NL
+    ats: greenhouse
+    token: adyen
+    careers_url: https://careers.adyen.com/
+  - name: Action
+    country: NL
+    ats: greenhouse
+    token: action
+    careers_url: https://www.action.com/nl-nl/werken-bij/
+  - name: Bol.com
+    country: NL
+    ats: greenhouse
+    token: bolcom
+    careers_url: https://banenbijbol.com/
+  - name: TCS
+    country: NL
+    ats: greenhouse
+    token: tcs
+    careers_url: https://www.tcs.com/careers
+  - name: HelloFresh
+    country: NL
+    ats: greenhouse
+    token: hellofresh
+    careers_url: https://careers.hellofresh.com/
+  - name: Bird
+    country: NL
+    ats: greenhouse
+    token: bird
+    careers_url: https://www.bird.com/careers
+  - name: Optiver
+    country: NL
+    ats: greenhouse
+    token: optiver
+    careers_url: https://www.optiver.com/working-at-optiver/career-opportunities/
+  - name: Flow Traders
+    country: NL
+    ats: greenhouse
+    token: flowtraders
+    careers_url: https://www.flowtraders.com/careers
+  - name: IMC
+    country: NL
+    ats: greenhouse
+    token: imc
+    careers_url: https://careers.imc.com/
+  - name: Stripe
+    country: US
+    ats: greenhouse
+    token: stripe
+    careers_url: https://stripe.com/jobs
+  - name: Wise
+    country: UK
+    ats: greenhouse
+    token: wise
+    careers_url: https://www.wise.jobs/
+  - name: GitLab
+    country: US
+    ats: greenhouse
+    token: gitlab
+    careers_url: https://about.gitlab.com/jobs/
+  - name: Datadog
+    country: US
+    ats: greenhouse
+    token: datadog
+    careers_url: https://careers.datadoghq.com/
+  - name: Miro
+    country: NL
+    ats: ashby
+    token: miro
+    careers_url: https://miro.com/careers/
+  - name: Bynder
+    country: NL
+    ats: ashby
+    token: bynder
+    careers_url: https://www.bynder.com/en/careers/
+  - name: Mollie
+    country: NL
+    ats: ashby
+    token: mollie
+    careers_url: https://jobs.mollie.com/
+  - name: Snowflake
+    country: US
+    ats: ashby
+    token: snowflake
+    careers_url: https://careers.snowflake.com/
+  - name: Sendcloud
+    country: NL
+    ats: workable
+    token: sendcloud
+    careers_url: https://www.sendcloud.com/careers/
+  - name: Backbase
+    country: NL
+    ats: workable
+    token: backbase
+    careers_url: https://www.backbase.com/careers
+  - name: Coolblue
+    country: NL
+    ats: smartrecruiters
+    token: coolblue
+    careers_url: https://www.coolblue.nl/werken-bij
+  - name: Picnic
+    country: NL
+    ats: smartrecruiters
+    token: picnic
+    careers_url: https://jobs.picnic.app/
+  - name: bunq
+    country: NL
+    ats: recruitee
+    token: bunq
+    careers_url: https://www.bunq.com/careers
+
+  # --- Employer career pages; ATS discovered from public page -------------
+  - name: Booking.com
+    country: NL
+    ats: auto
+    careers_url: https://careers.booking.com/
+  - name: ING
+    country: NL
+    ats: auto
+    careers_url: https://www.ing.jobs/
+  - name: ABN AMRO
+    country: NL
+    ats: auto
+    careers_url: https://www.abnamro.com/en/careers
+  - name: Rabobank
+    country: NL
+    ats: auto
+    careers_url: https://www.rabobank.com/careers
+  - name: Ahold Delhaize
+    country: NL
+    ats: auto
+    careers_url: https://www.aholddelhaize.com/careers/
+  - name: Albert Heijn
+    country: NL
+    ats: auto
+    careers_url: https://www.ah.nl/werken-bij
+  - name: Jumbo
+    country: NL
+    ats: auto
+    careers_url: https://www.jumbowerkt.nl/
+  - name: HEMA
+    country: NL
+    ats: auto
+    careers_url: https://www.hema.nl/over-hema/werken-bij-hema
+  - name: Zalando
+    country: DE
+    ats: auto
+    careers_url: https://jobs.zalando.com/en
+  - name: Philips
+    country: NL
+    ats: auto
+    careers_url: https://www.careers.philips.com/
+  - name: ASML
+    country: NL
+    ats: auto
+    careers_url: https://www.asml.com/en/careers
+  - name: Uber
+    country: US
+    ats: auto
+    careers_url: https://www.uber.com/careers/
+  - name: Netflix
+    country: US
+    ats: auto
+    careers_url: https://jobs.netflix.com/
+  - name: Oracle
+    country: US
+    ats: auto
+    careers_url: https://careers.oracle.com/
+  - name: TomTom
+    country: NL
+    ats: auto
+    careers_url: https://www.tomtom.com/careers/
+  - name: Leaseweb
+    country: NL
+    ats: auto
+    careers_url: https://www.leaseweb.com/en/careers
+  - name: TrueFullstaq
+    country: NL
+    ats: auto
+    careers_url: https://www.truefullstaq.com/careers
+  - name: Nedap
+    country: NL
+    ats: auto
+    careers_url: https://www.nedap.com/careers
+  - name: Nedap Retail
+    country: NL
+    ats: auto
+    careers_url: https://www.nedap-retail.com/careers
+  - name: Channable
+    country: NL
+    ats: auto
+    careers_url: https://www.channable.com/careers
+  - name: WeTransfer
+    country: NL
+    ats: auto
+    careers_url: https://wetransfer.com/careers
+  - name: Framer
+    country: NL
+    ats: auto
+    careers_url: https://www.framer.com/careers/
+  - name: Personio
+    country: DE
+    ats: auto
+    careers_url: https://www.personio.com/about-personio/careers/
+  - name: de Volksbank
+    country: NL
+    ats: auto
+    careers_url: https://www.devolksbank.nl/werken-bij
+  - name: NN Group
+    country: NL
+    ats: auto
+    careers_url: https://www.nn-group.com/careers
+  - name: Nationale-Nederlanden
+    country: NL
+    ats: auto
+    careers_url: https://www.nn.nl/werken-bij
+  - name: Achmea
+    country: NL
+    ats: auto
+    careers_url: https://www.achmea.nl/werken-bij
+  - name: Aegon
+    country: NL
+    ats: auto
+    careers_url: https://www.aegon.com/careers/
+  - name: ASR
+    country: NL
+    ats: auto
+    careers_url: https://www.asr.nl/werken-bij
+  - name: Triodos Bank
+    country: NL
+    ats: auto
+    careers_url: https://www.triodos.com/careers
+  - name: Van Lanschot Kempen
+    country: NL
+    ats: auto
+    careers_url: https://www.vanlanschotkempen.com/en/careers
+  - name: Capgemini
+    country: NL
+    ats: auto
+    careers_url: https://www.capgemini.com/careers/
+  - name: Accenture
+    country: NL
+    ats: auto
+    careers_url: https://www.accenture.com/nl-en/careers
+  - name: Cognizant
+    country: NL
+    ats: auto
+    careers_url: https://www.cognizant.com/careers
+  - name: CGI
+    country: NL
+    ats: auto
+    careers_url: https://www.cgi.com/en/careers
+  - name: Sogeti
+    country: NL
+    ats: auto
+    careers_url: https://www.sogeti.nl/werken-bij
+  - name: Brunel
+    country: NL
+    ats: auto
+    careers_url: https://www.brunel.nl/werken-bij
+  - name: Randstad
+    country: NL
+    ats: auto
+    careers_url: https://www.randstad.nl/werken-bij
+  - name: Adecco
+    country: NL
+    ats: auto
+    careers_url: https://www.adecco.nl/werken-bij
+  - name: Hays
+    country: NL
+    ats: auto
+    careers_url: https://www.hays.nl/werken-bij
+  - name: Michael Page
+    country: NL
+    ats: auto
+    careers_url: https://www.michaelpage.nl/
+  - name: Robert Walters
+    country: NL
+    ats: auto
+    careers_url: https://www.robertwalters.nl/
+  - name: Infosys
+    country: NL
+    ats: auto
+    careers_url: https://www.infosys.com/careers/
+  - name: Wipro
+    country: NL
+    ats: auto
+    careers_url: https://careers.wipro.com/
+  - name: HCLTech
+    country: NL
+    ats: auto
+    careers_url: https://www.hcltech.com/careers
+  - name: Sopra Steria
+    country: NL
+    ats: auto
+    careers_url: https://www.soprasteria.nl/werken-bij
+  - name: Ordina
+    country: NL
+    ats: auto
+    careers_url: https://www.ordina.nl/werken-bij
+  - name: Atos
+    country: FR
+    ats: auto
+    careers_url: https://atos.net/en/careers
+  - name: Devoteam
+    country: NL
+    ats: auto
+    careers_url: https://www.devoteam.com/careers/
+  - name: Xebia
+    country: NL
+    ats: auto
+    careers_url: https://xebia.com/careers/
+  - name: Info Support
+    country: NL
+    ats: auto
+    careers_url: https://www.infosupport.com/careers/
+  - name: Cegeka
+    country: NL
+    ats: auto
+    careers_url: https://www.cegeka.com/en/careers
+  - name: Centric
+    country: NL
+    ats: auto
+    careers_url: https://www.centric.eu/careers
+  - name: iLionx
+    country: NL
+    ats: auto
+    careers_url: https://www.ilionx.com/werken-bij
+  - name: Conclusion
+    country: NL
+    ats: auto
+    careers_url: https://www.conclusion.nl/werken-bij
+  - name: LINKIT
+    country: NL
+    ats: auto
+    careers_url: https://www.linkit.nl/careers
+  - name: Xomnia
+    country: NL
+    ats: auto
+    careers_url: https://www.xomnia.com/careers/
+  - name: GoDataDriven
+    country: NL
+    ats: auto
+    careers_url: https://godatadriven.com/careers
+  - name: ORTEC
+    country: NL
+    ats: auto
+    careers_url: https://www.ortec.com/careers
+  - name: Vanderlande
+    country: NL
+    ats: auto
+    careers_url: https://www.vanderlande.com/careers/
+  - name: NXP
+    country: NL
+    ats: auto
+    careers_url: https://www.nxp.com/company/about-nxp/careers
+  - name: Signify
+    country: NL
+    ats: auto
+    careers_url: https://www.signify.com/global/careers
+  - name: KPN
+    country: NL
+    ats: auto
+    careers_url: https://www.kpn.com/werkenbij
+  - name: VodafoneZiggo
+    country: NL
+    ats: auto
+    careers_url: https://www.vodafoneziggo.nl/werkenbij
+  - name: Odido
+    country: NL
+    ats: auto
+    careers_url: https://www.odido.nl/werken-bij
+  - name: NS
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenbijns.nl/
+  - name: Schiphol Group
+    country: NL
+    ats: auto
+    careers_url: https://www.schiphol.nl/en/working-at-schiphol/
+  - name: KLM
+    country: NL
+    ats: auto
+    careers_url: https://careers.klm.com/
+  - name: PostNL
+    country: NL
+    ats: auto
+    careers_url: https://www.postnl.nl/werken-bij/
+  - name: Rituals
+    country: NL
+    ats: auto
+    careers_url: https://www.rituals.com/en-nl/careers
+  - name: Just Eat Takeaway
+    country: NL
+    ats: auto
+    careers_url: https://careers.justeattakeaway.com/
+  - name: Marley Spoon
+    country: NL
+    ats: auto
+    careers_url: https://marleyspoon.com/careers
+  - name: MediaMarkt
+    country: NL
+    ats: auto
+    careers_url: https://www.mediamarkt.nl/werken-bij
+  - name: Decathlon
+    country: NL
+    ats: auto
+    careers_url: https://www.decathlon.nl/werken-bij
+  - name: Amazon
+    country: US
+    ats: auto
+    careers_url: https://www.amazon.jobs/
+  - name: Microsoft
+    country: US
+    ats: auto
+    careers_url: https://careers.microsoft.com/
+  - name: Google
+    country: US
+    ats: auto
+    careers_url: https://careers.google.com/
+  - name: Meta
+    country: US
+    ats: auto
+    careers_url: https://www.metacareers.com/
+  - name: Apple
+    country: US
+    ats: auto
+    careers_url: https://www.apple.com/careers/
+  - name: Salesforce
+    country: US
+    ats: auto
+    careers_url: https://careers.salesforce.com/
+  - name: ServiceNow
+    country: US
+    ats: auto
+    careers_url: https://careers.servicenow.com/
+  - name: SAP
+    country: DE
+    ats: auto
+    careers_url: https://jobs.sap.com/
+  - name: IBM
+    country: US
+    ats: auto
+    careers_url: https://www.ibm.com/careers
+  - name: PayPal
+    country: US
+    ats: auto
+    careers_url: https://careers.pypl.com/
+  - name: Klarna
+    country: SE
+    ats: auto
+    careers_url: https://careers.klarna.com/
+  - name: Revolut
+    country: UK
+    ats: auto
+    careers_url: https://www.revolut.com/careers/
+  - name: Airbnb
+    country: US
+    ats: auto
+    careers_url: https://careers.airbnb.com/
+  - name: Expedia
+    country: US
+    ats: auto
+    careers_url: https://careers.expediagroup.com/
+  - name: Trip.com
+    country: SG
+    ats: auto
+    careers_url: https://careers.trip.com/
+  - name: Skyscanner
+    country: UK
+    ats: auto
+    careers_url: https://www.skyscanner.net/careers
+  - name: Tripadvisor
+    country: US
+    ats: auto
+    careers_url: https://careers.tripadvisor.com/
+  - name: Deloitte
+    country: NL
+    ats: auto
+    careers_url: https://www.deloitte.com/nl/en/careers.html
+  - name: PwC
+    country: NL
+    ats: auto
+    careers_url: https://www.pwc.nl/en/careers.html
+  - name: KPMG
+    country: NL
+    ats: auto
+    careers_url: https://kpmg.com/nl/en/home/careers.html
+  - name: EY
+    country: NL
+    ats: auto
+    careers_url: https://www.ey.com/en_nl/careers
+  - name: Arcadis
+    country: NL
+    ats: auto
+    careers_url: https://www.arcadis.com/en/careers
+  - name: Heijmans
+    country: NL
+    ats: auto
+    careers_url: https://www.heijmans.nl/werken-bij/
+  - name: BAM
+    country: NL
+    ats: auto
+    careers_url: https://www.bam.com/en/careers
+  - name: Boskalis
+    country: NL
+    ats: auto
+    careers_url: https://www.boskalis.com/careers
+  - name: Damen
+    country: NL
+    ats: auto
+    careers_url: https://www.damen.com/careers
+  - name: VDL Groep
+    country: NL
+    ats: auto
+    careers_url: https://www.vdlgroep.com/en/careers
+  - name: Gemeente Utrecht
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenbijutrecht.nl/
+  - name: Gemeente Amsterdam
+    country: NL
+    ats: auto
+    careers_url: https://werkenbij.amsterdam.nl/
+  - name: Rijksoverheid
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenvoornederland.nl/
+  - name: Belastingdienst
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenbijbelastingdienst.nl/
+  - name: CBS
+    country: NL
+    ats: auto
+    careers_url: https://www.cbs.nl/nl-nl/carriere
+  - name: Kadaster
+    country: NL
+    ats: auto
+    careers_url: https://www.kadaster.nl/werken-bij
+  - name: UWV
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenbijhetuwv.nl/
+  - name: DUO
+    country: NL
+    ats: auto
+    careers_url: https://www.werkenbijduo.nl/
+  - name: UMC Utrecht
+    country: NL
+    ats: auto
+    careers_url: https://www.umcutrecht.nl/werken-bij
+  - name: Amsterdam UMC
+    country: NL
+    ats: auto
+    careers_url: https://www.amsterdamumc.org/en/working-at.htm
+  - name: Universiteit Utrecht
+    country: NL
+    ats: auto
+    careers_url: https://www.uu.nl/en/organisation/working-at-utrecht-university
+  - name: TU Delft
+    country: NL
+    ats: auto
+    careers_url: https://www.tudelft.nl/en/about-tu-delft/working-at-tu-delft
+  - name: Vanenburg
+    country: NL
+    ats: auto
+    careers_url: https://www.vanenburg.com/careers/
+  - name: Quistor
+    country: NL
+    ats: auto
+    careers_url: https://www.quistor.com/careers/
+  - name: Itility
+    country: NL
+    ats: auto
+    careers_url: https://itility.nl/careers/
+  - name: Cadran
+    country: NL
+    ats: auto
+    careers_url: https://www.cadran.nl/werken-bij
+  - name: Retail Unity
+    country: NL
+    ats: auto
+    careers_url: https://www.retailunity.nl/careers
+  - name: SQLI
+    country: NL
+    ats: auto
+    careers_url: https://www.sqli.com/careers
+  - name: Valtech
+    country: NL
+    ats: auto
+    careers_url: https://www.valtech.com/careers/
+  - name: Merkle
+    country: NL
+    ats: auto
+    careers_url: https://www.merkle.com/careers
+  - name: Publicis
+    country: FR
+    ats: auto
+    careers_url: https://www.publicisgroupe.com/en/careers
+  - name: DXC Technology
+    country: US
+    ats: auto
+    careers_url: https://dxc.com/us/en/careers
+  - name: T-Systems
+    country: DE
+    ats: auto
+    careers_url: https://www.t-systems.com/careers
+  - name: Wolters Kluwer
+    country: NL
+    ats: auto
+    careers_url: https://www.wolterskluwer.com/en/careers
+  - name: RELX
+    country: NL
+    ats: auto
+    careers_url: https://www.relx.com/careers
+  - name: Adevinta
+    country: NL
+    ats: auto
+    careers_url: https://www.adevinta.com/careers/
+  - name: Marktplaats
+    country: NL
+    ats: auto
+    careers_url: https://www.marktplaats.nl/werkenbij
+  - name: Catawiki
+    country: NL
+    ats: auto
+    careers_url: https://www.catawiki.com/en/careers
+  - name: Studocu
+    country: NL
+    ats: auto
+    careers_url: https://www.studocu.com/en/careers
+  - name: Tiqets
+    country: NL
+    ats: auto
+    careers_url: https://www.tiqets.com/en/careers
+  - name: Wehkamp
+    country: NL
+    ats: auto
+    careers_url: https://www.wehkamp.nl/werken-bij
+  - name: Knab
+    country: NL
+    ats: auto
+    careers_url: https://www.knab.nl/werken-bij

@@ -1,0 +1,601 @@
+# nl-job-hunter — user-editable settings.
+# Secrets belong in .env, never in this file.
+
+app:
+  timezone: Europe/Amsterdam
+  database: data/jobhunter.db
+  cache_dir: .cache/http
+  reports_dir: reports
+  log_level: INFO
+  log_file: data/jobhunter.log
+
+profile:
+  name: "Candidate"
+  # Keep false while you have a Dutch work permit. If true, recognised IND
+  # sponsors get a scoring bonus (see sponsorship.recognised_sponsors).
+  needs_sponsorship: false
+  max_years_experience: 4
+  salary:
+    minimum_gross_annual: null
+    currency: EUR
+  skills:
+    - SQL
+    - PL/SQL
+    - Oracle Database
+    - Oracle Retail
+    - Oracle RMS
+    - Oracle RPM
+    - Oracle ReSA
+    - Oracle RIB
+    - Oracle SIM
+    - Oracle RWMS
+    - Oracle Xstore
+    - ETL
+    - data analysis
+    - data entry
+    - Excel
+    - Python
+    - Power BI
+    - Tableau
+    - Azure
+    - AWS
+    - Snowflake
+    - dbt
+    - Airflow
+    - Informatica
+    - Data Warehouse
+    - BI
+    - reporting
+    - Master Data
+
+# Scores: primary = 100, commutable = 80, lower = 55,
+# elsewhere_in_country = 30, remote_nl = 50.
+locations:
+  country: Netherlands
+  primary:
+    - Utrecht
+    - Amsterdam
+  commutable:
+    - Amersfoort
+    - Hilversum
+    - Amstelveen
+    - Houten
+    - Nieuwegein
+    - Almere
+    - Schiphol
+    - Zeist
+    - Haarlem
+    - Leiden
+    - Delft
+  lower:
+    - Breda
+    - Rotterdam
+    - The Hague
+    - Den Haag
+  allow_hybrid: true
+  allow_remote_nl_employer: true
+  reject_other_cities: true
+  # Remote-only postings are accepted only from employers with an NL base.
+  known_nl_employers:
+    - Booking.com
+    - Adyen
+    - Picnic
+    - Mollie
+    - bunq
+    - ING
+    - ABN AMRO
+    - Rabobank
+    - Ahold Delhaize
+    - Albert Heijn
+    - Bol.com
+    - Coolblue
+    - HEMA
+    - Action
+    - Zalando
+    - Philips
+    - ASML
+    - Elastic
+    - Uber
+    - Netflix
+    - Databricks
+    - Oracle
+    - Capgemini
+    - Accenture
+    - Cognizant
+    - CGI
+    - Sogeti
+    - Brunel
+    - Randstad
+    - Adecco
+    - Hays
+    - Michael Page
+    - Robert Walters
+    - TCS
+    - Infosys
+    - Tata Consultancy Services
+    - Nationale-Nederlanden
+    - Achmea
+    - NN Group
+    - de Volksbank
+    - Triodos Bank
+    - Van Lanschot
+    - Optiver
+    - Flow Traders
+    - IMC
+    - TomTom
+    - Backbase
+    - Miro
+    - Personio
+    - MessageBird
+    - Bird
+    - Bynder
+    - WeTransfer
+    - Framer
+    - Sendcloud
+    - Channable
+    - Leaseweb
+    - TrueFullstaq
+    - Nedap
+    - Nedap Retail
+
+search:
+  max_age_days: 7
+  # Used by query-based APIs. English + Dutch variants are intentional:
+  # many NL vacancies have Dutch titles but English descriptions.
+  queries:
+    - data analyst
+    - data analist
+    - BI analyst
+    - business intelligence analyst
+    - reporting analyst
+    - junior business analyst
+    - data engineer
+    - junior data engineer
+    - ETL developer
+    - data warehouse developer
+    - analytics engineer
+    - PL/SQL developer
+    - Oracle SQL developer
+    - Oracle database developer
+    - Oracle developer
+    - Oracle Retail consultant
+    - Oracle Retail developer
+    - Oracle Retail analyst
+    - Oracle RMS
+    - Oracle Retail Merchandising
+    - Oracle Retail Cloud
+    - data entry
+    - data invoer
+    - medewerker data-invoer
+    - data administrator
+    - data quality analyst
+    - master data specialist
+    - master data analist
+    - operations data associate
+    - back-office administrator
+    - traineeship data
+    - data analyst trainee
+    - data engineering trainee
+    - graduate programme data
+    - junior data analist
+    - business intelligence trainee
+    - analytics trainee
+
+# Category order is also the report order. `priority` is used by scoring.
+role_categories:
+  oracle:
+    label: "PL/SQL & Oracle Retail"
+    priority: 100
+    title_keywords:
+      - pl/sql
+      - plsql
+      - oracle retail
+      - oracle rms
+      - oracle rpm
+      - oracle resa
+      - oracle rib
+      - oracle sim
+      - oracle rwms
+      - oracle xstore
+      - oracle merchandising
+      - oracle database
+      - oracle sql
+      - oracle developer
+      - oracle consultant
+      - oracle analyst
+      - oracle support
+    description_keywords:
+      - oracle retail
+      - oracle merchandising
+      - retail merchandising system
+      - oracle rms
+      - oracle rpm
+      - oracle resa
+      - oracle rib
+      - pl/sql
+      - plsql
+  data_engineering:
+    label: "Data Engineering"
+    priority: 90
+    title_keywords:
+      - data engineer
+      - data engineering
+      - etl developer
+      - etl engineer
+      - data warehouse
+      - analytics engineer
+      - database developer
+      - sql developer
+      - data platform engineer
+      - bi developer
+    description_keywords:
+      - etl
+      - data warehouse
+      - airflow
+      - dbt
+      - snowflake
+      - informatica
+  data_analyst:
+    label: "Data / BI Analysis"
+    priority: 80
+    title_keywords:
+      - data analyst
+      - data analytics
+      - data analist
+      - bi analyst
+      - business intelligence analyst
+      - reporting analyst
+      - business analyst
+      - analytics analyst
+      - power bi analyst
+      - tableau analyst
+      - data scientist
+    description_keywords:
+      - data analysis
+      - power bi
+      - tableau
+      - reporting
+  traineeship:
+    label: "Traineeships & Graduate Programmes"
+    priority: 70
+    title_keywords:
+      - traineeship
+      - trainee
+      - graduate programme
+      - graduate program
+      - graduate scheme
+      - junior trainee
+      - werkstudent
+      - internship
+      - stage
+    description_keywords:
+      - traineeship
+      - graduate programme
+  data_entry:
+    label: "Data Entry, Master Data & Administration"
+    priority: 60
+    title_keywords:
+      - data entry
+      - data invoer
+      - data-invoer
+      - data administrator
+      - data quality
+      - master data
+      - operations data associate
+      - back-office
+      - back office
+      - administrative assistant
+      - administratief medewerker
+      - data steward
+      - data specialist
+    description_keywords:
+      - data entry
+      - master data
+      - data quality
+
+language:
+  # Data entry/admin is stricter: reject if the posting itself is Dutch.
+  strict_categories:
+    - data_entry
+  # Extra hard-reject phrases can be added here. Defaults in the code already
+  # cover the common English and Dutch formulations.
+  extra_dutch_required_patterns: []
+  # Treated as acceptable but scored lower.
+  extra_dutch_plus_patterns: []
+  llm:
+    enabled: false
+    provider: openai-compatible
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+    base_url: https://api.openai.com/v1
+    max_calls_per_run: 20
+    timeout_seconds: 20
+  min_description_chars_for_language_detection: 80
+
+seniority:
+  reject_title_terms:
+    - senior
+    - sr.
+    - sr
+    - lead
+    - principal
+    - head
+    - manager
+    - architect
+    - director
+    - staff
+    - vp
+    - vice president
+    - chief
+    - expert
+  max_years: 4
+  max_years_patterns: []
+
+filters:
+  # Fake agency evergreen/talent-pool postings.
+  agencies:
+    - Randstad
+    - Adecco
+    - Hays
+    - Michael Page
+    - Robert Walters
+    - Brunel
+    - Manpower
+    - Tempo-Team
+    - YoungCapital
+    - Undutchables
+    - Adams Multilingual Recruitment
+    - Blue Lynx
+    - Octagon Professionals
+    - Unique
+    - Olympia
+    - Kelly Services
+    - Harvey Nash
+    - Sogeti
+    - Capgemini
+    - Cognizant
+    - TCS
+    - Infosys
+    - Tata Consultancy Services
+  # Titles that look adjacent to data roles but are not target roles.
+  exclude_title_terms:
+    - business controller
+    - financial controller
+    - controller
+    - accountant
+    - bookkeeper
+    - recruiter
+    - recruitment
+    - talent acquisition
+    - account manager
+    - sales representative
+    - marketing manager
+    - communications manager
+    - customer service
+    - warehouse
+    - driver
+    - nurse
+    - teacher
+    - researcher
+    - phd
+    - postdoc
+    - lawyer
+    - legal counsel
+    - payroll
+  evergreen_patterns:
+    - open application
+    - open sollicitatie
+    - spontaneous application
+    - speculative application
+    - talent pool
+    - talentpool
+    - talentenpool
+    - talent bank
+    - no specific role
+    - various roles
+    - multiple positions
+    - meerdere functies
+    - algemene sollicitatie
+    - open sollicitatie
+    - future opportunities
+    - pipeline of candidates
+    - kandidatenpool
+  reject_unknown_role_categories: true
+
+scoring:
+  # Weights are normalized, so they do not need to sum to 100.
+  weights:
+    role: 30
+    skills: 20
+    seniority: 12
+    location: 15
+    freshness: 10
+    salary: 5
+    language_environment: 4
+    sponsorship: 4
+  location_scores:
+    primary: 100
+    commutable: 80
+    lower: 55
+    elsewhere_in_country: 30
+    remote_nl: 50
+  role_scores:
+    oracle: 100
+    data_engineering: 90
+    data_analyst: 80
+    traineeship: 70
+    data_entry: 60
+  english_environment_patterns:
+    - english speaking environment
+    - english-speaking environment
+    - international team
+    - international working environment
+    - working language is english
+    - voertaal engels
+    - engelstalige omgeving
+    - engelstalig team
+    - no dutch required
+    - dutch is not required
+    - nederlands niet vereist
+    - geen nederlands nodig
+  # Added to freshness when a posting is this many days old or newer.
+  freshness_half_life_days: 7
+
+sponsorship:
+  # Only used when profile.needs_sponsorship is true. Extend freely.
+  recognised_sponsors:
+    - Booking.com
+    - Adyen
+    - Picnic
+    - Mollie
+    - bunq
+    - ING
+    - ABN AMRO
+    - Rabobank
+    - Ahold Delhaize
+    - Bol.com
+    - Coolblue
+    - HEMA
+    - Action
+    - Zalando
+    - Philips
+    - ASML
+    - Elastic
+    - Uber
+    - Netflix
+    - Databricks
+    - Oracle
+    - Capgemini
+    - Accenture
+    - Cognizant
+    - CGI
+    - Sogeti
+    - Brunel
+    - TCS
+    - Infosys
+    - TomTom
+    - Backbase
+    - Miro
+    - Sendcloud
+    - Channable
+    - Leaseweb
+
+dedupe:
+  fuzzy_company_threshold: 90
+  fuzzy_title_threshold: 90
+
+report:
+  top_n: 30
+  min_score: 20
+  title: "Daily no-Dutch job shortlist"
+  # Show lower-scoring jobs only if there are fewer than this many strong jobs.
+  min_strong_jobs: 10
+
+notifications:
+  email:
+    enabled: false
+    subject_prefix: "[Job Hunter]"
+  telegram:
+    enabled: false
+    disable_web_page_preview: true
+
+http:
+  user_agent: "nl-job-hunter/0.1 (+personal job-search bot; contact: you@example.com)"
+  timeout_seconds: 30
+  max_retries: 3
+  backoff_seconds: 1.5
+  rate_limit_seconds: 1.0
+  cache_ttl_seconds: 21600
+  respect_robots_txt: true
+
+ats:
+  enabled: true
+  companies_file: companies.yaml
+  # 0 = all enabled companies.
+  max_companies: 0
+  max_per_company: 100
+
+llm:
+  # Language classification is the only LLM use. Rules run first and handle
+  # almost everything; this is a safety net for genuinely ambiguous cases.
+  request_timeout_seconds: 25
+
+# API sources and polite scrapers. Disabled scrapers are documented in README.
+sources:
+  arbeitnow:
+    enabled: true
+    max_pages: 3
+  himalayas:
+    enabled: true
+    max_pages: 3
+    page_size: 50
+  remoteok:
+    enabled: true
+  jobicy:
+    enabled: true
+    count: 50
+    geo: netherlands
+  remotive:
+    enabled: true
+    limit: 100
+  weworkremotely:
+    enabled: true
+    feeds:
+      - https://weworkremotely.com/categories/remote-programming-jobs.rss
+      - https://weworkremotely.com/categories/remote-data-jobs.rss
+  adzuna:
+    enabled: true
+    country: nl
+    results_per_page: 50
+    max_pages: 2
+  jooble:
+    enabled: true
+    location: Netherlands
+    max_pages: 2
+  nationalevacaturebank:
+    enabled: true
+    max_queries: 8
+  werkzoeken:
+    enabled: true
+    max_queries: 8
+  jobbird:
+    enabled: true
+    max_queries: 8
+  monsterboard:
+    enabled: true
+    max_queries: 6
+  iamexpat:
+    enabled: true
+    max_queries: 6
+  dutchstartupjobs:
+    enabled: true
+    max_queries: 6
+  welcometothejungle:
+    enabled: false
+    max_queries: 6
+    note: "Public search is JS-heavy; enable only after checking robots.txt."
+  relocate:
+    enabled: false
+    max_queries: 6
+    note: "Public pages are partly client-rendered."
+  indeed:
+    enabled: false
+    max_queries: 6
+    note: "Indeed blocks automated access; do not bypass anti-bot controls."
+  linkedin:
+    enabled: false
+    max_queries: 6
+    note: "LinkedIn public search frequently blocks bots; disabled by default."
+  glassdoor:
+    enabled: false
+    max_queries: 6
+    note: "Glassdoor blocks automated access; disabled by default."
+  ottajobs:
+    enabled: false
+    note: "Otta is login/JS-gated; use the official product instead of bypassing."
+  wellfound:
+    enabled: false
+    note: "Wellfound blocks automated access."
+  recruiter_pages:
+    enabled: false
+    note: "Randstad/Adecco/Hays etc. are covered by ATS + query APIs; portals are anti-bot gated."

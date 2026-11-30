@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — {{ report_date }}</title>
+  <style>
+    :root { color-scheme: light dark; --accent:#1d4ed8; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; }
+    @media (prefers-color-scheme: dark) { :root { --accent:#93c5fd; --muted:#94a3b8; --line:#334155; --bg:#0f172a; --card:#1e293b; } }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: var(--bg); color: #0f172a; line-height: 1.5; }
+    @media (prefers-color-scheme: dark) { body { color:#e2e8f0; } }
+    main { max-width: 950px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+    h2 { margin-top: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: .35rem; }
+    h3 { margin: 0 0 .35rem; font-size: 1.08rem; }
+    a { color: var(--accent); }
+    .sub { color: var(--muted); margin-top: 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+    .stat b { display: block; font-size: 1.15rem; }
+    .job { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .score { font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+    .meta { color: var(--muted); font-size: .92rem; }
+    .why { margin: .6rem 0 0; padding-left: 1.2rem; font-size: .92rem; }
+    .apply { display: inline-block; margin-top: .75rem; font-weight: 600; }
+    details { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+    code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>{{ title }}</h1>
+  <p class="sub">{{ report_date }} · English-only / no-Dutch-required filter · {{ total }} jobs shown</p>
+
+  <div class="stats">
+    <div class="stat"><b>{{ stats.new }}</b>new jobs</div>
+    <div class="stat"><b>{{ stats.fetched }}</b>listings fetched</div>
+    <div class="stat"><b>{{ source_count }}</b>sources attempted</div>
+    <div class="stat"><b>{{ stats.duplicates }}</b>duplicates merged</div>
+  </div>
+
+  {% if not groups %}
+    <div class="job"><strong>No new matching jobs today.</strong><br>Try widening <code>search.queries</code>, extending <code>search.max_age_days</code>, or enabling more ATS companies.</div>
+  {% endif %}
+
+  {% for group in groups %}
+    <h2>{{ group.label }} <span class="meta">({{ group.jobs|length }})</span></h2>
+    {% for job in group.jobs %}
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3><a href="{{ job.url }}">{{ job.title }}</a></h3>
+            <div class="meta">{{ job.company }}{% if job.location %} · {{ job.location }}{% endif %} · posted {{ job.date_posted or "unknown" }}</div>
+          </div>
+          <div class="score">{{ "%.1f"|format(job.score) }}</div>
+        </div>
+        <ul class="why">
+          {% for reason in job.reasons %}<li>{{ reason }}</li>{% endfor %}
+        </ul>
+        <a class="apply" href="{{ job.url }}">Apply / view original posting →</a>
+      </article>
+    {% endfor %}
+  {% endfor %}
+
+  <details>
+    <summary>Run summary</summary>
+    <table>
+      <tr><th>Source</th><th>Status</th><th>Fetched</th><th>Note</th></tr>
+      {% for name, source in sources.items() %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>{{ source.status }}</td>
+        <td>{{ source.fetched|default(0) }}</td>
+        <td>{{ source.reason or source.error or "" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if stats.errors %}<p><strong>Errors:</strong> {{ stats.errors|join("; ") }}</p>{% endif %}
+    {% if stats.rejections %}<p><strong>Filtered out:</strong> {% for reason, count in stats.rejections.items() %}{{ reason }}={{ count }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </details>
+</main>
+</body>
+</html>
