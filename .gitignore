@@ -4,6 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
+# Never commit Google service-account keys or OAuth client secrets
+service-account*.json
+*service*account*.json
+*google*credential*.json
+*client_secret*.json
+token.json
 data/*.db
 data/*.db-*
 data/*.log
