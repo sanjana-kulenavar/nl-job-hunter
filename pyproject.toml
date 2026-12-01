@@ -21,6 +21,11 @@ dependencies = [
   "Jinja2>=3.1",
   "rapidfuzz>=3.9",
   "langdetect>=1.0.9",
+  "gspread>=6.2",
+  "google-auth>=2.30",
+  # cryptography 49+ only publishes arm64 wheels for macOS. Keep Intel Macs
+  # on a version that installs without a Rust toolchain.
+  "cryptography>=43,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 
 [project.optional-dependencies]

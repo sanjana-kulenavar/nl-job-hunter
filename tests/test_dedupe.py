@@ -72,6 +72,22 @@ def test_not_duplicate_when_company_differs() -> None:
     assert not is_duplicate(first, second, CONFIG)
 
 
+def test_same_url_from_different_company_is_kept() -> None:
+    first = job(company="Acme", url="https://example.com/shared-posting")
+    second = job(company="Other Corp", url="https://example.com/shared-posting")
+    assert not is_duplicate(first, second, CONFIG)
+
+
+def test_same_url_same_company_is_duplicate() -> None:
+    first = job(company="Acme", url="https://example.com/shared-posting")
+    second = job(
+        company="Acme B.V.",
+        title="Data Analyst (m/f/d)",
+        url="https://example.com/shared-posting",
+    )
+    assert is_duplicate(first, second, CONFIG)
+
+
 def test_fuzzy_title_match() -> None:
     first = job(title="Junior Data Analyst")
     second = job(title="Junior Data Analyst - Reporting")

@@ -43,7 +43,9 @@ class Pipeline:
             if self.config.source_enabled(name) or name == "ats"
         ]
 
-    def run(self, *, dry_run: bool = False, notify: bool = True) -> dict[str, Any]:
+    def run(
+        self, *, dry_run: bool = False, notify: bool = True, sync_sheet: bool = True
+    ) -> dict[str, Any]:
         started = time.time()
         self.today = self.db.today()
         run_id = None if dry_run else self.db.start_run()
@@ -120,6 +122,25 @@ class Pipeline:
             new_jobs = self._persist(candidates, stats)
             report_paths = generate_report(new_jobs, self.config, stats, self.today)
             stats["report_paths"] = {key: str(value) for key, value in report_paths.items()}
+            if sync_sheet and self.config.spreadsheet.enabled:
+                try:
+                    from .sheets import sync_google_sheet
+
+                    jobs_for_sheet = (
+                        self.db.list_jobs(status=None, limit=100_000)
+                        if self.config.spreadsheet.sync_existing
+                        else new_jobs
+                    )
+                    stats["spreadsheet"] = sync_google_sheet(
+                        self.config, jobs_for_sheet
+                    )
+                except Exception as exc:
+                    stats["spreadsheet"] = {"status": "error", "error": str(exc)}
+                    logger.warning("Google Sheets sync failed: %s", exc)
+            elif sync_sheet:
+                stats["spreadsheet"] = {"status": "disabled"}
+            else:
+                stats["spreadsheet"] = {"status": "skipped"}
             if notify:
                 try:
                     from .notify import send_notifications
@@ -157,7 +178,7 @@ class Pipeline:
             canonical_url = canonicalize_url(raw.url)
             fingerprint = make_fingerprint(raw.company, raw.title, raw.location)
             if not dry_run:
-                exact = self.db.find_existing(fingerprint, canonical_url)
+                exact = self.db.find_existing(fingerprint, canonical_url, raw.company)
                 if exact:
                     self.db.touch_existing(int(exact["id"]), raw.source)
                     stats["duplicates"] += 1
@@ -306,6 +327,7 @@ def run_pipeline(
     selected_sources: list[str] | None = None,
     dry_run: bool = False,
     notify: bool = True,
+    sync_sheet: bool = True,
 ) -> dict[str, Any]:
     pipeline = Pipeline(config, selected_sources=selected_sources)
-    return pipeline.run(dry_run=dry_run, notify=notify)
+    return pipeline.run(dry_run=dry_run, notify=notify, sync_sheet=sync_sheet)

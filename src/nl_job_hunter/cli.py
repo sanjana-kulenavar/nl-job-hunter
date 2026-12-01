@@ -41,6 +41,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         selected_sources=selected,
         dry_run=args.dry_run,
         notify=not args.no_notify,
+        sync_sheet=not args.no_sheet,
     )
     if args.json:
         _print_json(stats)
@@ -63,6 +64,19 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"HTML:   {paths['html']}")
         if stats.get("notifications"):
             print("Delivery:", stats["notifications"])
+        sheet = stats.get("spreadsheet") or {}
+        if sheet:
+            if sheet.get("status") == "ok":
+                print(
+                    f"Google Sheet: appended {sheet.get('appended', 0)} new row(s), "
+                    f"{sheet.get('already_present', 0)} already present"
+                )
+                if sheet.get("url"):
+                    print(f"Sheet: {sheet['url']}")
+            elif sheet.get("status") == "error":
+                print(f"Google Sheet: error — {sheet.get('error')}")
+            else:
+                print(f"Google Sheet: {sheet.get('status')}")
     return 0
 
 
@@ -157,6 +171,39 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_sheet_sync(args: argparse.Namespace) -> int:
+    config = load_config(args.config)
+    setup_logging(config)
+    if not config.spreadsheet.enabled:
+        print(
+            "Google Sheets output is disabled. Set spreadsheet.enabled: true in config.yaml.",
+            file=sys.stderr,
+        )
+        return 2
+    db = Database(config.database_path, config.app.timezone)
+    jobs = db.list_jobs(status=None, limit=args.limit)
+    if not jobs:
+        print("No jobs in the database to export.")
+        return 0
+    from .sheets import sync_google_sheet
+
+    try:
+        stats = sync_google_sheet(config, jobs)
+    except Exception as exc:
+        print(f"Google Sheets sync failed: {exc}", file=sys.stderr)
+        return 1
+    if args.json:
+        _print_json(stats)
+        return 0
+    print(
+        f"Appended {stats.get('appended', 0)} new row(s); "
+        f"{stats.get('already_present', 0)} job(s) were already in the sheet."
+    )
+    if stats.get("url"):
+        print(f"Sheet: {stats['url']}")
+    return 0
+
+
 def cmd_runs(args: argparse.Namespace) -> int:
     config = load_config(args.config)
     db = Database(config.database_path, config.app.timezone)
@@ -182,6 +229,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--sources", help="Comma-separated source names (default: enabled sources)")
     run.add_argument("--dry-run", action="store_true", help="Fetch and score without writing DB/report")
     run.add_argument("--no-notify", action="store_true", help="Skip email/Telegram delivery")
+    run.add_argument("--no-sheet", action="store_true", help="Skip Google Sheets append")
     run.add_argument("--json", action="store_true", help="Print run statistics as JSON")
     run.set_defaults(func=cmd_run)
 
@@ -215,6 +263,13 @@ def build_parser() -> argparse.ArgumentParser:
     report = sub.add_parser("report", help="Regenerate a report from the database")
     report.add_argument("--date", help="YYYY-MM-DD (default: today)")
     report.set_defaults(func=cmd_report)
+
+    sheet = sub.add_parser(
+        "sheet-sync", help="Append any missing database jobs to the Google Sheet"
+    )
+    sheet.add_argument("--limit", type=int, default=100000)
+    sheet.add_argument("--json", action="store_true")
+    sheet.set_defaults(func=cmd_sheet_sync)
 
     runs = sub.add_parser("runs", help="Show recent run history")
     runs.add_argument("--limit", type=int, default=10)

@@ -98,11 +98,13 @@ written to `reports/YYYY-MM-DD.md` and `reports/YYYY-MM-DD.html`.
 | `jobhunter reject 12` | Mark as rejected |
 | `jobhunter reopen 12` | Move back to `new` |
 | `jobhunter report --date 2026-11-30` | Regenerate a report from SQLite |
+| `jobhunter sheet-sync` | Append every stored job that is missing from Google Sheets |
 | `jobhunter sources` | Show all plugins and whether they are enabled |
 | `jobhunter runs` | Recent run history and statistics |
 
-Add `--json` to `run`, `list`, `show`, `sources` or `runs` for machine-readable
-output. Use `jobhunter --config /path/to/config.yaml ...` to run another profile.
+Add `--json` to `run`, `list`, `show`, `sheet-sync`, `sources` or `runs` for
+machine-readable output. Use `jobhunter --config /path/to/config.yaml ...` to
+run another profile. Pass `--no-sheet` to a run to skip the spreadsheet append.
 
 ---
 
@@ -335,6 +337,70 @@ report:
   min_strong_jobs: 10
 ```
 
+### Google Sheets
+
+The sheet is an append-only, editable shortlist. Each daily run adds jobs that
+are not in it yet. Existing rows are never rewritten, so you can edit cells,
+change statuses, reorder columns or add your own columns (notes, contact,
+follow-up date) without the next run undoing anything.
+
+Identity is the **Job Key** column, which is derived from the company, title and
+location. The same vacancy is never added twice, while the same title at a
+different company counts as a separate job. Do not delete or rename the
+**Job Key** column; if it is missing the sync stops with a clear error instead
+of risking duplicates.
+
+#### One-time setup
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create (or
+   pick) a project and enable the **Google Sheets API**.
+2. Create a **service account** under *IAM & Admin → Service accounts*, then
+   create a **JSON key** for it and download the file.
+3. Create a Google Sheet, click **Share**, and add the service-account email
+   (the `client_email` value in the JSON) as **Editor**.
+4. Copy the sheet ID from its URL:
+   `https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit`.
+5. Put the credentials in `.env`:
+
+```dotenv
+GOOGLE_SHEET_ID=1AbC...your-sheet-id
+# Local use: path to the downloaded JSON key
+GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/service-account.json
+# GitHub Actions: paste the complete JSON as one secret instead
+# GOOGLE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
+```
+
+6. Enable the destination in `config.yaml`:
+
+```yaml
+spreadsheet:
+  enabled: true
+  provider: google_sheets
+  spreadsheet_id: ""
+  spreadsheet_id_env: GOOGLE_SHEET_ID
+  worksheet: Jobs
+  service_account_json_env: GOOGLE_SERVICE_ACCOUNT_JSON
+  service_account_file_env: GOOGLE_APPLICATION_CREDENTIALS
+  service_account_file: ""
+  sync_existing: true
+```
+
+7. Seed the sheet with jobs already in SQLite, then check it:
+
+```bash
+.venv/bin/jobhunter sheet-sync
+open "https://docs.google.com/spreadsheets/d/$GOOGLE_SHEET_ID/edit"
+```
+
+After that, `jobhunter run` appends new jobs automatically. The `Jobs`
+worksheet is created with headers on the first sync. If Google Sheets is
+unreachable the run still succeeds and reports the error; the next run catches
+up because the sheet is reconciled against SQLite each time.
+
+The sheet is one-way. Editing `Status` in the sheet does not change SQLite — use
+`jobhunter applied <id>` and friends for the CLI/report status, or keep the
+sheet as your own working copy.
+
 ### Email
 
 Set in `.env` and enable in `config.yaml`:
@@ -409,9 +475,13 @@ Edit `User=`, `WorkingDirectory=` and `ExecStart=` in the service first. Logs:
 5. saves the updated database cache.
 
 Add repository secrets for any delivery or API credentials you use:
-`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JOOBLE_API_KEY`, `SMTP_*`,
-`REPORT_EMAIL_TO`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and optionally
-`OPENAI_API_KEY`.
+`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JOOBLE_API_KEY`, `GOOGLE_SHEET_ID`,
+`GOOGLE_SERVICE_ACCOUNT_JSON`, `SMTP_*`, `REPORT_EMAIL_TO`,
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and optionally `OPENAI_API_KEY`.
+
+For Google Sheets in Actions, put the whole service-account JSON file contents
+into the `GOOGLE_SERVICE_ACCOUNT_JSON` secret and share the target sheet with
+the service-account email. No file path is needed there.
 
 The schedule is UTC. `30 6 * * *` is 07:30 in the Netherlands in winter and
 08:30 in summer.
@@ -475,6 +545,7 @@ src/nl_job_hunter/
   dedupe.py                 URL canonicalisation and fuzzy matching
   llm.py                    Optional ambiguous-language classifier
   report.py                 Markdown + Jinja2 HTML reports
+  sheets.py                 Append-only Google Sheets sync
   notify.py                 SMTP and Telegram delivery
   filters/                  Language, location, seniority and quality gates
   sources/                  All source plugins and ATS adapters

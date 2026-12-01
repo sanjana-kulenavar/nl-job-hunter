@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from .dedupe import normalize_company
 from .models import NormalizedJob
 
 SCHEMA = """
@@ -91,22 +92,34 @@ class Database:
         return datetime.now(UTC).isoformat()
 
     # ------------------------------------------------------------------ jobs
-    def find_existing(self, fingerprint: str, canonical_url: str) -> sqlite3.Row | None:
+    def find_existing(
+        self, fingerprint: str, canonical_url: str, company: str = ""
+    ) -> sqlite3.Row | None:
         with self.connect() as connection:
-            return connection.execute(
+            rows = connection.execute(
                 """SELECT * FROM jobs
                    WHERE fingerprint = ? OR (canonical_url != '' AND canonical_url = ?)
-                   ORDER BY id LIMIT 1""",
+                   ORDER BY id""",
                 (fingerprint, canonical_url),
-            ).fetchone()
+            ).fetchall()
+        normalized = normalize_company(company) if company else ""
+        for row in rows:
+            if row["fingerprint"] == fingerprint:
+                return row
+            if normalized and normalize_company(row["company"]) != normalized:
+                continue
+            return row
+        return None
 
     def get_job(self, job_id: int) -> dict[str, Any] | None:
         with self.connect() as connection:
             row = connection.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
         return self._row_to_dict(row) if row else None
 
-    def job_for_dedupe(self, fingerprint: str, canonical_url: str) -> dict[str, Any] | None:
-        row = self.find_existing(fingerprint, canonical_url)
+    def job_for_dedupe(
+        self, fingerprint: str, canonical_url: str, company: str = ""
+    ) -> dict[str, Any] | None:
+        row = self.find_existing(fingerprint, canonical_url, company)
         return self._row_to_dict(row) if row else None
 
     def recent_jobs_for_dedupe(self, days: int = 120) -> list[dict[str, Any]]:
@@ -125,7 +138,9 @@ class Database:
 
         Returns (job_id, created).
         """
-        existing = self.find_existing(job.fingerprint, job.extra.get("canonical_url", ""))
+        existing = self.find_existing(
+            job.fingerprint, job.extra.get("canonical_url", ""), job.company
+        )
         now = self.now_iso()
         today = self.today().isoformat()
         reasons = json.dumps(job.reasons, ensure_ascii=False)

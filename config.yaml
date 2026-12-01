@@ -515,6 +515,24 @@ ats:
   max_companies: 0
   max_per_company: 100
 
+# Append-only Google Sheets output. Existing rows are never overwritten, and
+# columns you add by hand are left alone. The stable "Job Key" column is what
+# prevents the same vacancy from being added twice.
+spreadsheet:
+  enabled: false
+  provider: google_sheets
+  # Prefer GOOGLE_SHEET_ID in .env / GitHub secrets. You can also paste the ID
+  # here (the long string between /d/ and /edit in the sheet URL).
+  spreadsheet_id: ""
+  spreadsheet_id_env: GOOGLE_SHEET_ID
+  worksheet: Jobs
+  # Full service-account JSON as an environment variable, or a file path.
+  service_account_json_env: GOOGLE_SERVICE_ACCOUNT_JSON
+  service_account_file_env: GOOGLE_APPLICATION_CREDENTIALS
+  service_account_file: ""
+  # Also export jobs that were already in SQLite before the sheet existed.
+  sync_existing: true
+
 llm:
   # Language classification is the only LLM use. Rules run first and handle
   # almost everything; this is a safety net for genuinely ambiguous cases.

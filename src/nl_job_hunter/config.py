@@ -171,6 +171,18 @@ class ATSConfig(StrictModel):
     max_per_company: int = 100
 
 
+class SpreadsheetConfig(StrictModel):
+    enabled: bool = False
+    provider: str = "google_sheets"
+    spreadsheet_id: str = ""
+    spreadsheet_id_env: str = "GOOGLE_SHEET_ID"
+    worksheet: str = "Jobs"
+    service_account_json_env: str = "GOOGLE_SERVICE_ACCOUNT_JSON"
+    service_account_file_env: str = "GOOGLE_APPLICATION_CREDENTIALS"
+    service_account_file: str = ""
+    sync_existing: bool = True
+
+
 class GeneralLLMConfig(StrictModel):
     request_timeout_seconds: int = 25
 
@@ -191,6 +203,7 @@ class AppConfig(StrictModel):
     notifications: NotificationsConfig = Field(default_factory=NotificationsConfig)
     http: HttpConfig = Field(default_factory=HttpConfig)
     ats: ATSConfig = Field(default_factory=ATSConfig)
+    spreadsheet: SpreadsheetConfig = Field(default_factory=SpreadsheetConfig)
     llm: GeneralLLMConfig = Field(default_factory=GeneralLLMConfig)
     sources: dict[str, dict[str, Any]] = Field(default_factory=dict)
 

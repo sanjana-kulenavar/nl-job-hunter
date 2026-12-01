@@ -143,13 +143,21 @@ def is_duplicate(
     config: DedupeConfig | None = None,
 ) -> bool:
     config = config or DedupeConfig()
+    company_a = normalize_company(_value(a, "company"))
+    company_b = normalize_company(_value(b, "company"))
+
+    # A shared posting URL normally means the same vacancy, but the same role
+    # advertised by two different companies is a distinct opportunity. The
+    # user explicitly wants different-company versions kept.
     if _canonical(a) and _canonical(a) == _canonical(b):
-        return True
+        if not company_a or not company_b:
+            return True
+        if fuzz.token_set_ratio(company_a, company_b) >= config.fuzzy_company_threshold:
+            return True
+
     if _value(a, "fingerprint") and _value(a, "fingerprint") == _value(b, "fingerprint"):
         return True
 
-    company_a = normalize_company(_value(a, "company"))
-    company_b = normalize_company(_value(b, "company"))
     title_a = normalize_title(_value(a, "title"))
     title_b = normalize_title(_value(b, "title"))
     location_a = normalize_location(_value(a, "location"))
